@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Los Arcos Mexican Restaurant — Authentic Mexican cuisine in Gadsden, Alabama. Fresh food, great cocktails, family-friendly atmosphere. Call (256) 459-4011." />
+  <meta name="keywords" content="Mexican restaurant Gadsden Alabama, Los Arcos, tacos, fajitas, margaritas, authentic Mexican food" />
+  <title>Los Arcos Mexican Restaurant | Gadsden, Alabama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --chili:      #C0392B;
+      --chili-dark: #922B21;
+      --gold:       #D4A017;
+      --gold-light: #F0C040;
+      --forest:     #2D6A4F;
+      --forest-light:#40916C;
+      --cream:      #FDF6E3;
+      --warm-white: #FFF9F0;
+      --brown:      #3E1F00;
+      --brown-mid:  #6B3A1F;
+      --charcoal:   #1A1008;
+      --text-body:  #3B2010;
+      --shadow:     rgba(62,31,0,0.18);
+      --radius:     12px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--warm-white);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--chili); border-radius: 4px; }
+
+    /* ===== UTILITY ===== */
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 4px;
+      font-size: 0.85rem;
+      color: var(--chili);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--brown);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--chili); font-style: italic; }
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--brown-mid);
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    .btn {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2.5px;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--chili);
+      color: #fff;
+      border-color: var(--chili);
+    }
+    .btn-primary:hover {
+      background: var(--chili-dark);
+      border-color: var(--chili-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(192,57,43,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== DECORATIVE DIVIDER ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0 2.5rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .divider-icon { color: var(--gold); font-size: 1.1rem; }
+
+    /* ===== NOISE TEXTURE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ===== NAV ===== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      transition: background var(--transition), box-shadow var(--transition);
+      background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(26,16,8,0.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .nav-logo-sub {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      transition: color var(--transition);
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      background: var(--chili);
+      color: #fff;
+      padding: 0.55rem 1.3rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--chili-dark); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #fff;
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,16,8,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold-light); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(26,16,8,0.82) 0%, rgba(110,30,10,0.7) 50%, rgba(26,16,8,0.88) 100%),
+        url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.12); }
+    }
+    /* Warm vignette */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(20,8,0,0.55) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 820px;
+      animation: fadeUp 1.2s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      font-style: italic;
+      margin: 1.2rem 0 2.5rem;
+      letter-spacing: 0.5px;
+    }
+    .hero-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+    .hero-stars span {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      margin-left: 0.4rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Google badge */
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-top: 2.5rem;
+    }
+    .google-badge .g-icon { color: #4285F4; font-size: 1.1rem; font-weight: 900; font-family: serif; }
+    .google-badge .g-rating { color: var(--gold-light); font-weight: 600; }
+    .google-badge small { color: rgba(255,255,255,0.6); font-size: 0.78rem; }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 3px;
+      font-size: 0.7rem;
+    }
+    .scroll-arrow {
+      width: 22px;
+      height: 22px;
+      border-right: 2px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      transform: rotate(45deg);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(7px); }
+    }
+
+    /* ===== ABOUT ===== */
+    .about { padding: 7rem 0; background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 6px solid var(--cream);
+      box-shadow: 0 12px 36px var(--shadow);
+    }
+    .about-badge {
+      position: absolute;
+      top: -1.5rem;
+      left: -1.5rem;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--chili);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(192,57,43,0.45);
+    }
+    .about-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .about-badge .lbl {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--warm-white);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+    }
+    .about-feature .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+    .about-feature h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--brown);
+      margin-bottom: 0.2rem;
+    }
+    .about-feature p { font-size: 0.85rem; color: var(--brown-mid); line-height: 1.5; }
+
+    /* ===== MENU ===== */
+    .menu-section { padding: 7rem 0; background: var(--charcoal); position: relative; overflow: hidden; }
+    .menu-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 10% 50%, rgba(192,57,43,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 50%, rgba(45,106,79,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .menu-section .section-title { color: var(--cream); }
+    .menu-section .section-label { color: var(--gold); }
+    .menu-section .section-subtitle { color: rgba(253,246,227,0.65); }
+
+    .menu-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .menu-tab {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: 1px solid rgba(253,246,227,0.2);
+      color: rgba(253,246,227,0.6);
+      cursor: pointer;
+      transition: var(--transition);
+      background: transparent;
+    }
+    .menu-tab:hover, .menu-tab.active {
+      background: var(--chili);
+      border-color: var(--chili);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .menu-category { display: none; }
+    .menu-category.active { display: contents; }
+
+    .menu-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .menu-item:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(212,160,23,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+    }
+    .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem; }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+    .menu-item-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+    .menu-item-desc { font-size: 0.9rem; color: rgba(253,246,227,0.55); line-height: 1.6; }
+    .menu-item-badge {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      margin-top: 0.6rem;
+    }
+    .badge-popular { background: rgba(192,57,43,0.25); color: var(--chili); border: 1px solid rgba(192,57,43,0.4); }
+    .badge-spicy   { background: rgba(212,160,23,0.15); color: var(--gold-light); border: 1px solid rgba(212,160,23,0.3); }
+    .badge-veg     { background: rgba(45,106,79,0.2); color: #52b788; border: 1px solid rgba(45,106,79,0.4); }
+
+    /* ===== REVIEWS ===== */
+    .reviews { padding: 7rem 0; background: var(--warm-white); }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .reviews-header .section-subtitle { margin: 0 auto; }
+    .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(212,160,23,0.3);
+      border-radius: 50px;
+      padding: 0.7rem 1.6rem;
+      margin-top: 1.5rem;
+    }
+    .rating-big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--brown); }
+    .rating-stars-big { color: var(--gold); font-size: 1.2rem; }
+    .rating-count { font-size: 0.9rem; color: var(--brown-mid); }
+
+    /* Carousel */
+    .reviews-carousel-wrap { position: relative; overflow: hidden; }
+    .reviews-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .review-card {
+      flex: 0 0 340px;
+      background: var(--cream);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .review-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px var(--shadow);
+      border-color: rgba(212,160,23,0.4);
+    }
+    .review-stars { color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem; }
+    .review-text {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .review-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--chili);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name { font-weight: 600; color: var(--brown); font-size: 0.95rem; }
+    .review-platform { font-size: 0.78rem; color: var(--brown-mid); }
+
+    .carousel-controls {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(62,31,0,0.2);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--brown);
+      transition: var(--transition);
+    }
+    .carousel-btn:hover {
+      background: var(--chili);
+      border-color: var(--chili);
+      color: #fff;
+    }
+
+    /* ===== HOURS ===== */
+    .hours { padding: 7rem 0; background: var(--cream); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid rgba(62,31,0,0.08); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: 1rem 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text-body);
+    }
+    .hours-table td:first-child { font-weight: 600; color: var(--brown); }
+    .hours-table td:last-child { text-align: right; color: var(--chili); font-weight: 600; }
+    .hours-table tr.today-row td {
+      background: rgba(192,57,43,0.06);
+      border-radius: 6px;
+    }
+    .hours-table tr.today-row td:first-child::after {
+      content: ' ★';
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .hours-info {
+      padding: 2rem;
+      background: var(--brown);
+      border-radius: var(--radius);
+      color: var(--cream);
+    }
+    .hours-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .hours-info p { font-size: 1rem; line-height: 1.75; color: rgba(253,246,227,0.8); margin-bottom: 0.75rem; }
+    .hours-info a { color: var(--gold-light); font-weight: 600; }
+    .hours-info a:hover { color: var(--gold); }
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(45,106,79,0.2);
+      border: 1px solid rgba(64,145,108,0.4);
+      color: #52b788;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+    }
+    .open-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #52b788; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ===== CONTACT ===== */
+    .contact { padding: 7rem 0; background: var(--charcoal); position: relative; }
+    .contact .section-title { color: var(--cream); }
+    .contact .section-label { color: var(--gold); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-item h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .contact-item p, .contact-item a {
+      font-size: 1.05rem;
+      color: rgba(253,246,227,0.8);
+      line-height: 1.6;
+      transition: color var(--transition);
+    }
+    .contact-item a:hover { color: var(--gold-light); }
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 380px;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0E0804;
+      padding: 3rem 0 2rem;
+      color: rgba(253,246,227,0.5);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand-name em { font-style: italic; color: var(--gold-light); }
+    .footer-desc { font-size: 0.9rem; line-height: 1.75; max-width: 280px; }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul a { font-size: 0.9rem; transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--gold-light); }
+    .footer-bottom { text-align: center; font-size: 0.82rem; }
+
+    /* ===== ANIMATIONS (scroll reveal) ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-accent { display: none; }
+      .about-badge { top: 1rem; left: 1rem; }
+      .hours-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-name { font-size: 3rem; }
+      .review-card { flex: 0 0 290px; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-main">Los Arcos</span>
+      <span class="nav-logo-sub">Mexican Restaurant</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+12564594011" class="nav-cta">📞 Call Now</a>
+    <div class="hamburger" id="hamburger" role="button" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"    onclick="closeMobile()">Home</a>
+    <a href="#menu"    onclick="closeMobile()">Menu</a>
+    <a href="#reviews" onclick="closeMobile()">Reviews</a>
+    <a href="#hours"   onclick="closeMobile()">Hours</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="tel:+12564594011" style="color:var(--gold-light)">📞 (256) 459-4011</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌮 &nbsp; Authentic Mexican Cuisine &nbsp; 🌮</div>
+      <h1 class="hero-name">Los <em>Arcos</em></h1>
+      <p class="hero-tagline">Fresh flavors, family spirit — right in the heart of Gadsden, Alabama</p>
+      <div class="hero-stars">
+        ★★★★★
+        <span>Gadsden's #1 Mexican Restaurant</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">View Our Menu</a>
+        <a href="tel:+12564594011" class="btn btn-outline">📞 Call Now</a>
+      </div>
+      <div class="google-badge">
+        <span class="g-icon">G</span>
+        <span class="g-rating">4.8 ★★★★★</span>
+        <small>Google Rating · 300+ reviews</small>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80"
+            alt="Delicious Mexican food at Los Arcos"
+            class="about-img-main"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400&q=80"
+            alt="Fresh tacos"
+            class="about-img-accent"
+          />
+          <div class="about-badge">
+            <span class="num">20+</span>
+            <span class="lbl">Years Serving Gadsden</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Family Recipes, <span>Fresh Ingredients</span></h2>
+          <div class="divider"><span class="divider-icon">🌿</span></div>
+          <p class="section-subtitle">
+            At Los Arcos, we believe great Mexican food starts with fresh ingredients and family heart. Located at 401 W Meighan Blvd in Gadsden, Alabama, we've been serving the community with authentic recipes passed down through generations — from perfectly seasoned fajitas to handcrafted margaritas that keep our guests coming back.
+          </p>
+          <p class="section-subtitle" style="margin-top:1rem;">
+            Whether you're joining us for a quick lunch, a family dinner, or a celebration with friends, our warm atmosphere and attentive staff make every visit memorable. We use more fresh vegetables than the rest — because quality matters.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <span class="icon">🍋</span>
+              <div><h4>Fresh Ingredients</h4><p>Locally sourced produce and homemade sauces every day.</p></div>
+            </div>
+            <div class="about-feature">
+              <span class="icon">👨‍👩‍👧‍👦</span>
+              <div><h4>Family Friendly</h4><p>Kids' menu and a welcoming space for all ages.</p></div>
+            </div>
+            <div class="about-feature">
+              <span class="icon">🍹</span>
+              <div><h4>Great Cocktails</h4><p>Handcrafted margaritas, mojitos and Mexican spirits.</p></div>
+            </div>
+            <div class="about-feature">
+              <span class="icon">💵</span>
+              <div><h4>$10–$20 Per Person</h4><p>Generous portions at prices that make sense.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div style="text-align:center; max-width:580px; margin:0 auto 3rem;" class="reveal">
+        <span class="section-label">Explore Our Menu</span>
+        <h2 class="section-title" style="color:var(--cream);">Crafted With <span>Passion</span></h2>
+        <div class="divider"><span class="divider-icon">🌶️</span></div>
+        <p class="section-subtitle">From sizzling fajitas to creamy guacamole — every dish is made fresh to order.</p>
+      </div>
+
+      <div class="menu-tabs reveal">
+        <button class="menu-tab active" data-cat="tacos">🌮 Tacos</button>
+        <button class="menu-tab" data-cat="burritos">🌯 Burritos</button>
+        <button class="menu-tab" data-cat="fajitas">🔥 Fajitas</button>
+        <button class="menu-tab" data-cat="enchiladas">🧀 Enchiladas</button>
+        <button class="menu-tab" data-cat="appetizers">🥑 Appetizers</button>
+        <button class="menu-tab" data-cat="drinks">🍹 Drinks</button>
+        <button class="menu-tab" data-cat="desserts">🍮 Desserts</button>
+      </div>
+
+      <div class="menu-grid">
+        <!-- TACOS -->
+        <div class="menu-category active" data-cat="tacos">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Street Tacos (3)</span><span class="menu-item-price">$10.99</span></div><p class="menu-item-desc">Three corn tortillas filled with your choice of carne asada, chicken, or carnitas, topped with onion, cilantro and fresh salsa verde.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Shrimp Tacos (2)</span><span class="menu-item-price">$12.99</span></div><p class="menu-item-desc">Grilled jumbo shrimp, cabbage slaw, chipotle crema, pico de gallo in warm flour tortillas.</p><span class="menu-item-badge badge-spicy">🌶 SPICY</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Fish Tacos (2)</span><span class="menu-item-price">$11.99</span></div><p class="menu-item-desc">Battered tilapia, avocado crema, pickled red onion, fresh lime on warm corn tortillas.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Veggie Tacos (3)</span><span class="menu-item-price">$9.99</span></div><p class="menu-item-desc">Roasted peppers, onions, mushrooms, black beans, and cheese in soft corn tortillas with salsa fresca.</p><span class="menu-item-badge badge-veg">🥦 VEGGIE</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Birria Tacos (3)</span><span class="menu-item-price">$13.99</span></div><p class="menu-item-desc">Slow-braised beef birria in crispy red tortillas with consommé, melted cheese, cilantro and onion.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Pastor Tacos (3)</span><span class="menu-item-price">$10.99</span></div><p class="menu-item-desc">Marinated pork al pastor with grilled pineapple, fresh onion, cilantro and a drizzle of green tomatillo.</p><span class="menu-item-badge badge-spicy">🌶 SPICY</span></div>
+        </div>
+
+        <!-- BURRITOS -->
+        <div class="menu-category" data-cat="burritos">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Classic Burrito</span><span class="menu-item-price">$11.99</span></div><p class="menu-item-desc">Choice of protein, rice, black beans, sour cream, guacamole, cheese and pico wrapped in a 12" flour tortilla.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Wet Burrito</span><span class="menu-item-price">$13.99</span></div><p class="menu-item-desc">A classic burrito smothered in red enchilada sauce and melted cheddar, served with rice and beans.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Fajita Burrito</span><span class="menu-item-price">$13.49</span></div><p class="menu-item-desc">Sizzling chicken or beef fajita filling, grilled peppers & onions, cheese and guacamole wrapped in flour.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Breakfast Burrito</span><span class="menu-item-price">$10.49</span></div><p class="menu-item-desc">Scrambled eggs, chorizo, potatoes, peppers, cheese and salsa. Served all day.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Veggie Burrito</span><span class="menu-item-price">$10.99</span></div><p class="menu-item-desc">Roasted veggies, rice, black beans, guac, and cheese in a whole-wheat tortilla with fresh pico.</p><span class="menu-item-badge badge-veg">🥦 VEGGIE</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Shrimp Burrito</span><span class="menu-item-price">$14.49</span></div><p class="menu-item-desc">Seasoned grilled shrimp, cilantro rice, black beans, chipotle aioli and avocado crema.</p></div>
+        </div>
+
+        <!-- FAJITAS -->
+        <div class="menu-category" data-cat="fajitas">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Chicken Fajitas</span><span class="menu-item-price">$14.99</span></div><p class="menu-item-desc">Marinated grilled chicken strips with sautéed onions, bell peppers. Served sizzling with tortillas, guac, sour cream and pico.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Beef Fajitas</span><span class="menu-item-price">$15.99</span></div><p class="menu-item-desc">Grilled carne asada with charred peppers and onions. Served with all the traditional accompaniments.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Shrimp Fajitas</span><span class="menu-item-price">$16.99</span></div><p class="menu-item-desc">Jumbo shrimp with lime butter, roasted peppers and onions. A house favorite.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Fiesta Fajitas</span><span class="menu-item-price">$18.99</span></div><p class="menu-item-desc">The ultimate combo — beef, chicken AND shrimp together on one sizzling platter with peppers, onions and all the sides.</p><span class="menu-item-badge badge-popular">BEST SELLER</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Fajita Baked Potato</span><span class="menu-item-price">$13.99</span></div><p class="menu-item-desc">A jumbo baked potato loaded with your choice of fajita protein, peppers, onions, cheese, sour cream and salsa.</p><span class="menu-item-badge badge-popular">MUST TRY</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Veggie Fajitas</span><span class="menu-item-price">$12.99</span></div><p class="menu-item-desc">A colorful medley of zucchini, portobello, onion, peppers and corn — full of flavor and freshness.</p><span class="menu-item-badge badge-veg">🥦 VEGGIE</span></div>
+        </div>
+
+        <!-- ENCHILADAS -->
+        <div class="menu-category" data-cat="enchiladas">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Cheese Enchiladas (3)</span><span class="menu-item-price">$10.99</span></div><p class="menu-item-desc">Three corn tortillas filled with Oaxacan cheese blend, topped with red or green sauce and more melted cheese.</p><span class="menu-item-badge badge-veg">🥦 VEGGIE</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Chicken Enchiladas (3)</span><span class="menu-item-price">$12.99</span></div><p class="menu-item-desc">Shredded seasoned chicken, enchilada sauce, melted cheese blend. Served with rice and beans.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Beef Enchiladas (3)</span><span class="menu-item-price">$12.99</span></div><p class="menu-item-desc">Slow-cooked ground beef in a rich red chile sauce, topped with sharp cheddar and sour cream.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Enchiladas Verdes</span><span class="menu-item-price">$13.49</span></div><p class="menu-item-desc">Chicken enchiladas bathed in house-made tomatillo salsa verde and topped with crumbled cotija and onion.</p><span class="menu-item-badge badge-spicy">🌶 SPICY</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Enchiladas Suizas</span><span class="menu-item-price">$13.99</span></div><p class="menu-item-desc">Chicken enchiladas smothered in a creamy tomatillo-cream sauce and melted Swiss cheese. Rich and indulgent.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mole Enchiladas</span><span class="menu-item-price">$13.99</span></div><p class="menu-item-desc">Chicken in our signature house mole negro — a complex sauce of over 20 chiles, spices and dark chocolate.</p></div>
+        </div>
+
+        <!-- APPETIZERS -->
+        <div class="menu-category" data-cat="appetizers">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Chips & Fresh Salsa</span><span class="menu-item-price">$3.99</span></div><p class="menu-item-desc">House-fried tortilla chips with our restaurant-made tomato salsa. Refills always available.</p><span class="menu-item-badge badge-popular">CROWD FAVORITE</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Guacamole & Chips</span><span class="menu-item-price">$6.99</span></div><p class="menu-item-desc">Hand-mashed Hass avocado with lime, cilantro, jalapeño and diced tomato — made fresh to order.</p><span class="menu-item-badge badge-veg">🥦 VEGGIE</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Queso Dip</span><span class="menu-item-price">$5.99</span></div><p class="menu-item-desc">Creamy white queso blanco with roasted green chiles. Served warm with fresh tortilla chips.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Nachos Supreme</span><span class="menu-item-price">$11.99</span></div><p class="menu-item-desc">Loaded with beef or chicken, queso, jalapeños, pico, guac, sour cream and black beans.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Elotes (Street Corn)</span><span class="menu-item-price">$5.99</span></div><p class="menu-item-desc">Grilled corn on the cob slathered in chipotle mayo, cotija cheese, lime and chili powder.</p><span class="menu-item-badge badge-spicy">🌶 SPICY</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Chicken Quesadilla</span><span class="menu-item-price">$9.99</span></div><p class="menu-item-desc">Grilled flour tortilla stuffed with seasoned chicken and a 3-cheese blend. Served with salsa and sour cream.</p><span class="menu-item-badge badge-popular">KIDS LOVE IT</span></div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="menu-category" data-cat="drinks">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Classic Margarita</span><span class="menu-item-price">$8.99</span></div><p class="menu-item-desc">Tequila, fresh lime juice and triple sec over ice. Available on the rocks or frozen. Salt or no salt.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mango Margarita</span><span class="menu-item-price">$9.99</span></div><p class="menu-item-desc">Tequila blanco blended with fresh mango purée, lime and a chili-salt rim. Tropical and refreshing.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Strawberry Margarita</span><span class="menu-item-price">$9.99</span></div><p class="menu-item-desc">Fresh strawberries blended with tequila, lime and a splash of orange liqueur. A sweet crowd favorite.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mexican Beer</span><span class="menu-item-price">$4.50</span></div><p class="menu-item-desc">Corona, Modelo, Dos Equis, Pacifico or Tecate. Served ice cold with lime on request.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Horchata</span><span class="menu-item-price">$3.99</span></div><p class="menu-item-desc">Traditional Mexican rice drink with cinnamon and vanilla. Creamy, sweet and non-alcoholic.</p><span class="menu-item-badge badge-veg">NON-ALCOHOLIC</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Michelada</span><span class="menu-item-price">$7.99</span></div><p class="menu-item-desc">Beer mixed with lime, hot sauce, Worcestershire, and tomato juice on a chili-salt rim. A Mexican classic.</p></div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="menu-category" data-cat="desserts">
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Churros (4 pcs)</span><span class="menu-item-price">$5.99</span></div><p class="menu-item-desc">Golden-fried dough dusted in cinnamon sugar, served with Mexican chocolate dipping sauce.</p><span class="menu-item-badge badge-popular">POPULAR</span></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Flan</span><span class="menu-item-price">$5.49</span></div><p class="menu-item-desc">Traditional Mexican caramel custard — silky smooth with a golden caramel glaze. Made fresh daily.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Sopapillas</span><span class="menu-item-price">$4.99</span></div><p class="menu-item-desc">Light, puffy fried pastries dusted with powdered sugar and served with warm honey.</p></div>
+          <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Fried Ice Cream</span><span class="menu-item-price">$6.49</span></div><p class="menu-item-desc">Vanilla ice cream in a crispy cinnamon-coated shell, drizzled with honey and chocolate syrup.</p><span class="menu-item-badge badge-popular">MUST TRY</span></div>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:2.5rem;color:rgba(253,246,227,0.5);font-style:italic;font-size:0.95rem;">
+        * Prices are approximate. Please call us at <a href="tel:+12564594011" style="color:var(--gold);">(256) 459-4011</a> for the full current menu.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <span class="section-label">What People Are Saying</span>
+        <h2 class="section-title">Loved By Our <span>Community</span></h2>
+        <div class="divider"><span class="divider-icon">⭐</span></div>
+        <p class="section-subtitle">Real reviews from our real guests — we're proud to be Gadsden's favorite Mexican restaurant.</p>
+        <div class="rating-summary">
+          <span class="rating-big">4.8</span>
+          <span class="rating-stars-big">★★★★★</span>
+          <span class="rating-count">Based on 300+ Google reviews</span>
+        </div>
+      </div>
+
+      <div class="reviews-carousel-wrap reveal">
+        <div class="reviews-track" id="reviewsTrack">
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Food great, service great — the best Mexican restaurant in the area. Always consistent, always delicious."</p>
+            <div class="review-author"><div class="review-avatar">A</div><div><div class="review-name">Adra Reed</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Had their Fiesta fajita baked potato for dinner — beef, chicken and shrimp all together. It was absolutely incredible."</p>
+            <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">John Astrello</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"They use more veggies than other restaurants — onions, bell peppers, the works. You can really taste the freshness."</p>
+            <div class="review-author"><div class="review-avatar">B</div><div><div class="review-name">Beck H.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Amazing food every time. The fajitas are always hot and fresh. Best spot in Gadsden for Mexican food — hands down."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--forest);">M</div><div><div class="review-name">Maria L.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Fast service and friendly staff. The portions are big and absolutely worth every penny. Will always come back."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--brown-mid);">K</div><div><div class="review-name">Kevin R.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Love this place! Their chips and salsa are addictive — always fresh and perfectly seasoned. A staple in our house."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--chili-dark);">S</div><div><div class="review-name">Samantha G.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Great family restaurant. My kids love the chicken quesadillas and the staff are always so friendly and patient."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--gold);color:var(--brown);">D</div><div><div class="review-name">David M.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"The margaritas are strong and taste amazing. Not watered down at all. Definitely coming back for those again!"</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--forest-light);">B</div><div><div class="review-name">Brittany H.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Clean restaurant, quick seating, and food comes out fast. Everything you want in a go-to local spot."</p>
+            <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">James T.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Best tacos I've had in Alabama so far. Super flavorful and the portions are just right. Highly recommend."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--chili);">A</div><div><div class="review-name">Angela P.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Good prices and consistent quality every single visit. Never had a bad meal here. That's rare and special."</p>
+            <div class="review-author"><div class="review-avatar" style="background:var(--brown-mid);">R</div><div><div class="review-name">Robert K.</div><div class="review-platform">Google Review</div></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-controls reveal">
+        <button class="carousel-btn" id="prevBtn" aria-label="Previous reviews">&#8592;</button>
+        <button class="carousel-btn" id="nextBtn" aria-label="Next reviews">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="hours" id="hours">
+    <div class="container">
+      <div class="hours-grid">
+        <div class="reveal">
+          <span class="section-label">We're Open</span>
+          <h2 class="section-title">Business <span>Hours</span></h2>
+          <div class="divider"><span class="divider-icon">🕐</span></div>
+          <div class="open-badge" id="openBadge">Open Now</div>
+          <table class="hours-table">
+            <tbody>
+              <tr data-day="1"><td>Monday</td><td>11:00 AM – 10:00 PM</td></tr>
+              <tr data-day="2"><td>Tuesday</td><td>11:00 AM – 10:00 PM</td></tr>
+              <tr data-day="3"><td>Wednesday</td><td>11:00 AM – 10:00 PM</td></tr>
+              <tr data-day="4"><td>Thursday</td><td>11:00 AM – 10:00 PM</td></tr>
+              <tr data-day="5"><td>Friday</td><td>11:00 AM – 10:30 PM</td></tr>
+              <tr data-day="6"><td>Saturday</td><td>11:00 AM – 10:30 PM</td></tr>
+              <tr data-day="0"><td>Sunday</td><td>11:00 AM – 10:00 PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hours-info reveal reveal-delay-2">
+          <span class="open-badge">📍 Gadsden, Alabama</span>
+          <h3>Visit Us Today</h3>
+          <p>We're conveniently located at <strong>401 W Meighan Blvd, Gadsden, AL 35901</strong>. Plenty of parking available.</p>
+          <p>Call ahead for large parties or special occasions. We love celebrating with you!</p>
+          <p>📞 <a href="tel:+12564594011">(256) 459-4011</a></p>
+          <p style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.9rem;color:rgba(253,246,227,0.55);">
+            🎉 Happy Hour: Monday–Friday, 4–6 PM<br>
+            🍹 Margarita specials every Friday night<br>
+            👨‍👩‍👧 Kids eat free on Tuesdays (with adult entrée)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto;">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title" style="color:var(--cream);">Come Visit <span>Us</span></h2>
+        <div class="divider"><span class="divider-icon">📍</span></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+12564594011" class="contact-link">(256) 459-4011</a>
+              <p style="font-size:0.85rem;color:rgba(253,246,227,0.45);margin-top:0.2rem;">Call for reservations or takeout orders</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>401 W Meighan Blvd<br>Gadsden, AL 35901</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <h4>Today's Hours</h4>
+              <p id="todayHours">Open 11:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🍹</div>
+            <div>
+              <h4>Services</h4>
+              <p>Dine-in · Takeout · Cocktails<br>Kids' Menu · Family Friendly · Large Parties</p>
+            </div>
+          </div>
+          <div style="margin-top:0.5rem;">
+            <a href="tel:+12564594011" class="btn btn-primary" style="width:100%;text-align:center;display:block;">📞 Call (256) 459-4011</a>
+          </div>
+        </div>
+        <div class="map-wrap reveal reveal-delay-2">
+          <iframe
+            title="Los Arcos Mexican Restaurant location map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.6936785!2d-86.0101!3d34.0037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88891a9b2c8a5555%3A0xaabbccdd!2s401+W+Meighan+Blvd%2C+Gadsden%2C+AL+35901!5e0!3m2!1sen!2sus!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">Los <em>Arcos</em></div>
+          <p class="footer-desc">Authentic Mexican cuisine made with fresh ingredients and family passion — serving Gadsden, Alabama since the beginning.</p>
+          <div style="margin-top:1.2rem;font-size:1.3rem;display:flex;gap:0.6rem;">
+            <span title="Facebook" style="cursor:pointer;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">📘</span>
+            <span title="Instagram" style="cursor:pointer;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">📸</span>
+            <span title="Google" style="cursor:pointer;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">🌐</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+12564594011">(256) 459-4011</a></li>
+            <li><a href="#contact">401 W Meighan Blvd</a></li>
+            <li><a href="#contact">Gadsden, AL 35901</a></li>
+          </ul>
+          <div style="margin-top:1.2rem;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.07);">
+            <div style="color:var(--gold);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:0.75rem;margin-bottom:0.3rem;">GOOGLE RATING</div>
+            <div style="color:#fff;font-size:1.1rem;font-weight:700;">4.8 <span style="color:var(--gold-light);">★★★★★</span></div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.4);">300+ reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Los Arcos Mexican Restaurant · 401 W Meighan Blvd, Gadsden, AL 35901 · All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ---- Navbar scroll ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Hamburger ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ---- Menu tabs ----
+    const tabs = document.querySelectorAll('.menu-tab');
+    const categories = document.querySelectorAll('.menu-category');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        categories.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector(`.menu-category[data-cat="${tab.dataset.cat}"]`).classList.add('active');
+      });
+    });
+
+    // ---- Reviews carousel ----
+    const track = document.getElementById('reviewsTrack');
+    let currentIndex = 0;
+    const getVisibleCards = () => window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+    const cardWidth = () => track.children[0].offsetWidth + 24; // gap
+    const maxIndex = () => Math.max(0, track.children.length - getVisibleCards());
+
+    function updateCarousel() {
+      const offset = Math.min(currentIndex, maxIndex()) * cardWidth();
+      track.style.transform = `translateX(-${offset}px)`;
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentIndex = currentIndex >= maxIndex() ? 0 : currentIndex + 1;
+      updateCarousel();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentIndex = currentIndex <= 0 ? maxIndex() : currentIndex - 1;
+      updateCarousel();
+    });
+
+    // Auto-advance
+    let autoCarousel = setInterval(() => {
+      currentIndex = currentIndex >= maxIndex() ? 0 : currentIndex + 1;
+      updateCarousel();
+    }, 4500);
+    track.addEventListener('mouseenter', () => clearInterval(autoCarousel));
+    track.addEventListener('mouseleave', () => {
+      autoCarousel = setInterval(() => {
+        currentIndex = currentIndex >= maxIndex() ? 0 : currentIndex + 1;
+        updateCarousel();
+      }, 4500);
+    });
+
+    // ---- Scroll reveal ----
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ---- Highlight today's hours row ----
+    const today = new Date().getDay();
+    const todayRow = document.querySelector(`.hours-table tr[data-day="${today}"]`);
+    if (todayRow) todayRow.classList.add('today-row');
+
+    // ---- Today's hours in contact section ----
+    const hoursMap = {
+      0: '11:00 AM – 10:00 PM',
+      1: '11:00 AM – 10:00 PM',
+      2: '11:00 AM – 10:00 PM',
+      3: '11:00 AM – 10:00 PM',
+      4: '11:00 AM – 10:00 PM',
+      5: '11:00 AM – 10:30 PM',
+      6: '11:00 AM – 10:30 PM',
+    };
+    const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const el = document.getElementById('todayHours');
+    if (el) el.textContent = `${dayNames[today]}: ${hoursMap[today]}`;
+
+    // ---- Open/Closed badge ----
+    function checkOpenStatus() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const totalMin = h * 60 + m;
+      const openMin = 11 * 60;
+      const closeMin = (today === 5 || today === 6) ? (22 * 60 + 30) : (22 * 60);
+      const badge = document.getElementById('openBadge');
+      if (badge) {
+        if (totalMin >= openMin && totalMin < closeMin) {
+          badge.style.background = 'rgba(45,106,79,0.2)';
+          badge.style.borderColor = 'rgba(64,145,108,0.4)';
+          badge.style.color = '#52b788';
+          badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#52b788;display:inline-block;margin-right:6px;animation:pulse 1.5s infinite;"></span>Open Now';
+        } else {
+          badge.style.background = 'rgba(192,57,43,0.15)';
+          badge.style.borderColor = 'rgba(192,57,43,0.35)';
+          badge.style.color = 'var(--chili)';
+          badge.textContent = '⏰ Closed — Opens at 11 AM';
+        }
+      }
+    }
+    checkOpenStatus();
+  </script>
+</body>
+</html>
